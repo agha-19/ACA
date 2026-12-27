@@ -1,0 +1,133 @@
+{
+  "scenario_id": "SC012",
+  "scenario_name": "Business email compromise",
+  "threat_actor": "BEC fraud crew (synthetic)",
+  "target_sector": "Professional Services",
+  "severity": "High",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Acquire Infrastructure: Domains",
+      "technique_id": "T1583.001",
+      "tactic": "Resource Development",
+      "description": "Look-alike supplier domain registered.",
+      "timestamp": "2026-03-07T13:00:00Z",
+      "severity": "Low",
+      "indicators": [
+        "typosquat domain"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Phishing: Spearphishing Link",
+      "technique_id": "T1566.002",
+      "tactic": "Initial Access",
+      "description": "Credential-harvest link sent to finance staff.",
+      "timestamp": "2026-03-08T11:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "phishing link"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Valid Accounts: Cloud Accounts",
+      "technique_id": "T1078.004",
+      "tactic": "Initial Access",
+      "description": "Mailbox accessed with harvested credentials.",
+      "timestamp": "2026-03-08T18:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "unfamiliar sign-in"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Email Collection: Email Forwarding Rule",
+      "technique_id": "T1114.003",
+      "tactic": "Collection",
+      "description": "Forwarding rule hides replies.",
+      "timestamp": "2026-03-10T02:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "New-InboxRule"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Email Collection",
+      "technique_id": "T1114",
+      "tactic": "Collection",
+      "description": "Invoice threads read.",
+      "timestamp": "2026-03-10T19:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "bulk mailbox access"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Financial Theft",
+      "technique_id": "T1657",
+      "tactic": "Impact",
+      "description": "Supplier bank details changed and payment diverted.",
+      "timestamp": "2026-03-12T19:00:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "payment redirect",
+        "bank details changed"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Look-alike domain, mailbox takeover and payment redirection.",
+    "actor_type": "criminal",
+    "pace": "slow",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

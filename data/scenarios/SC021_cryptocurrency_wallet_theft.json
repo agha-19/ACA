@@ -1,0 +1,132 @@
+{
+  "scenario_id": "SC021",
+  "scenario_name": "Cryptocurrency wallet theft",
+  "threat_actor": "Crypto-focused criminal group (synthetic)",
+  "target_sector": "Financial Technology",
+  "severity": "High",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Phishing: Spearphishing Link",
+      "technique_id": "T1566.002",
+      "tactic": "Initial Access",
+      "description": "Fake wallet-update link.",
+      "timestamp": "2026-04-02T08:11:00Z",
+      "severity": "High",
+      "indicators": [
+        "phishing site"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "User Execution: Malicious File",
+      "technique_id": "T1204.002",
+      "tactic": "Execution",
+      "description": "Installer executed.",
+      "timestamp": "2026-04-02T08:16:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "malware execution detected"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Credentials from Password Stores",
+      "technique_id": "T1555",
+      "tactic": "Credential Access",
+      "description": "Wallet and browser stores read.",
+      "timestamp": "2026-04-02T08:49:00Z",
+      "severity": "High",
+      "indicators": [
+        "wallet.dat access"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Data from Local System",
+      "technique_id": "T1005",
+      "tactic": "Collection",
+      "description": "Seed phrase files searched.",
+      "timestamp": "2026-04-02T09:42:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "file search"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Exfiltration Over C2 Channel",
+      "technique_id": "T1041",
+      "tactic": "Exfiltration",
+      "description": "Stolen data uploaded.",
+      "timestamp": "2026-04-02T10:11:00Z",
+      "severity": "High",
+      "indicators": [
+        "POST to C2"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Financial Theft",
+      "technique_id": "T1657",
+      "tactic": "Impact",
+      "description": "Wallet drained.",
+      "timestamp": "2026-04-02T10:52:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "wallet drain"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Malicious link, stealer execution and wallet draining.",
+    "actor_type": "criminal",
+    "pace": "fast",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

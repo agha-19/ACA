@@ -1,0 +1,134 @@
+{
+  "scenario_id": "SC004",
+  "scenario_name": "Cloud identity takeover and mailbox abuse",
+  "threat_actor": "Cloud-focused criminal group (synthetic)",
+  "target_sector": "Technology",
+  "severity": "High",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Brute Force: Password Spraying",
+      "technique_id": "T1110.003",
+      "tactic": "Credential Access",
+      "description": "Password spraying against the identity provider.",
+      "timestamp": "2026-02-10T08:35:00Z",
+      "severity": "High",
+      "indicators": [
+        "many accounts, few passwords",
+        "failed sign-ins from one ASN"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Valid Accounts: Cloud Accounts",
+      "technique_id": "T1078.004",
+      "tactic": "Initial Access",
+      "description": "Successful sign-in from an unfamiliar location.",
+      "timestamp": "2026-02-10T09:14:00Z",
+      "severity": "High",
+      "indicators": [
+        "anomalous sign-in",
+        "legacy protocol"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Account Manipulation",
+      "technique_id": "T1098",
+      "tactic": "Persistence",
+      "description": "Additional role granted to the compromised account.",
+      "timestamp": "2026-02-10T09:41:00Z",
+      "severity": "High",
+      "indicators": [
+        "role assignment change"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Email Collection",
+      "technique_id": "T1114",
+      "tactic": "Collection",
+      "description": "Mailbox content bulk accessed.",
+      "timestamp": "2026-02-10T09:59:00Z",
+      "severity": "High",
+      "indicators": [
+        "MailItemsAccessed bulk"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Email Collection: Email Forwarding Rule",
+      "technique_id": "T1114.003",
+      "tactic": "Collection",
+      "description": "Hidden forwarding rule created.",
+      "timestamp": "2026-02-10T10:49:00Z",
+      "severity": "High",
+      "indicators": [
+        "New-InboxRule forward external"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Exfiltration to Cloud Storage",
+      "technique_id": "T1567.002",
+      "tactic": "Exfiltration",
+      "description": "Files synchronised to external storage.",
+      "timestamp": "2026-02-10T11:22:00Z",
+      "severity": "High",
+      "indicators": [
+        "rclone config in user profile"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Password spray against SaaS sign-in followed by mailbox rule abuse.",
+    "actor_type": "criminal",
+    "pace": "fast",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

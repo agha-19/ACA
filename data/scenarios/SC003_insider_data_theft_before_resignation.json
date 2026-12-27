@@ -1,0 +1,135 @@
+{
+  "scenario_id": "SC003",
+  "scenario_name": "Insider data theft before resignation",
+  "threat_actor": "Malicious insider (synthetic)",
+  "target_sector": "Finance",
+  "severity": "High",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Valid Accounts",
+      "technique_id": "T1078",
+      "tactic": "Initial Access",
+      "description": "Legitimate account used outside normal hours.",
+      "timestamp": "2026-02-08T23:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "unusual login time",
+        "VPN from residential ISP"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Data from Local System",
+      "technique_id": "T1005",
+      "tactic": "Collection",
+      "description": "Customer files searched for on shares and laptop.",
+      "timestamp": "2026-02-10T19:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "dir /s *.xlsx",
+        "large file reads"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Data Staged: Local Data Staging",
+      "technique_id": "T1074.001",
+      "tactic": "Collection",
+      "description": "Files copied into a hidden staging folder.",
+      "timestamp": "2026-02-12T03:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "staging folder in ProgramData"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Archive Collected Data: Archive via Utility",
+      "technique_id": "T1560.001",
+      "tactic": "Collection",
+      "description": "Data compressed into password-protected archives.",
+      "timestamp": "2026-02-12T23:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "7z a -p"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Exfiltration to Cloud Storage",
+      "technique_id": "T1567.002",
+      "tactic": "Exfiltration",
+      "description": "Archives uploaded to personal cloud storage.",
+      "timestamp": "2026-02-13T14:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "transfer.sh upload",
+        "personal cloud domain"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Indicator Removal: Clear Command History",
+      "technique_id": "T1070.003",
+      "tactic": "Defense Evasion",
+      "description": "Shell history cleared to reduce evidence.",
+      "timestamp": "2026-02-14T04:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "history -c"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "A departing employee collects and uploads customer data.",
+    "actor_type": "insider",
+    "pace": "slow",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

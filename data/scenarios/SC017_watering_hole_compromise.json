@@ -1,0 +1,132 @@
+{
+  "scenario_id": "SC017",
+  "scenario_name": "Watering-hole compromise",
+  "threat_actor": "State-sponsored APT (synthetic profile F)",
+  "target_sector": "Defense",
+  "severity": "High",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Drive-by Compromise",
+      "technique_id": "T1189",
+      "tactic": "Initial Access",
+      "description": "Visitors served an exploit script.",
+      "timestamp": "2026-03-22T13:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "exploit kit landing"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Command and Scripting Interpreter: PowerShell",
+      "technique_id": "T1059.001",
+      "tactic": "Execution",
+      "description": "PowerShell stager executed.",
+      "timestamp": "2026-03-24T17:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "powershell -enc"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Boot or Logon Autostart: Registry Run Keys",
+      "technique_id": "T1547.001",
+      "tactic": "Persistence",
+      "description": "Run key persistence.",
+      "timestamp": "2026-03-25T23:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "Run key"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "OS Credential Dumping: LSASS Memory",
+      "technique_id": "T1003.001",
+      "tactic": "Credential Access",
+      "description": "Credentials dumped.",
+      "timestamp": "2026-03-27T15:00:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "procdump lsass"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Application Layer Protocol: Web Protocols",
+      "technique_id": "T1071.001",
+      "tactic": "Command and Control",
+      "description": "HTTPS beaconing.",
+      "timestamp": "2026-03-28T19:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "beacon"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Exfiltration Over C2 Channel",
+      "technique_id": "T1041",
+      "tactic": "Exfiltration",
+      "description": "Documents exfiltrated.",
+      "timestamp": "2026-03-30T23:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "large POST"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Compromised industry site used to infect visiting staff.",
+    "actor_type": "nation-state",
+    "pace": "slow",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

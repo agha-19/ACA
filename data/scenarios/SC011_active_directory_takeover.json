@@ -1,0 +1,171 @@
+{
+  "scenario_id": "SC011",
+  "scenario_name": "Active Directory takeover",
+  "threat_actor": "Ransomware affiliate (synthetic)",
+  "target_sector": "Healthcare",
+  "severity": "Critical",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Valid Accounts",
+      "technique_id": "T1078",
+      "tactic": "Initial Access",
+      "description": "Stolen VPN credentials used.",
+      "timestamp": "2026-03-03T08:46:00Z",
+      "severity": "High",
+      "indicators": [
+        "login from new country"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Permission Groups Discovery: Domain Groups",
+      "technique_id": "T1069.002",
+      "tactic": "Discovery",
+      "description": "Domain groups enumerated.",
+      "timestamp": "2026-03-03T09:28:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "net group"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Account Discovery: Domain Account",
+      "technique_id": "T1087.002",
+      "tactic": "Discovery",
+      "description": "Accounts enumerated with tooling.",
+      "timestamp": "2026-03-03T09:47:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "adfind",
+        "bloodhound"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Steal or Forge Kerberos Tickets: Kerberoasting",
+      "technique_id": "T1558.003",
+      "tactic": "Credential Access",
+      "description": "Service tickets requested for cracking.",
+      "timestamp": "2026-03-03T10:25:00Z",
+      "severity": "High",
+      "indicators": [
+        "kerberoast"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "OS Credential Dumping: DCSync",
+      "technique_id": "T1003.006",
+      "tactic": "Credential Access",
+      "description": "DCSync replication requested.",
+      "timestamp": "2026-03-03T10:34:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "4662 replication GUIDs"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Account Manipulation",
+      "technique_id": "T1098",
+      "tactic": "Persistence",
+      "description": "New account added to Domain Admins.",
+      "timestamp": "2026-03-03T11:04:00Z",
+      "severity": "High",
+      "indicators": [
+        "4728 group change"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 7,
+      "matched_technique": "Use Alternate Authentication Material: Pass the Hash",
+      "technique_id": "T1550.002",
+      "tactic": "Lateral Movement",
+      "description": "Pass-the-hash used for access.",
+      "timestamp": "2026-03-03T11:35:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "NTLM logon type 9"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 8,
+      "matched_technique": "Impair Defenses: Disable or Modify Tools",
+      "technique_id": "T1562.001",
+      "tactic": "Defense Evasion",
+      "description": "Endpoint protection disabled domain-wide.",
+      "timestamp": "2026-03-03T12:05:00Z",
+      "severity": "High",
+      "indicators": [
+        "Set-MpPreference"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "From valid account to domain dominance and defence tampering.",
+    "actor_type": "criminal",
+    "pace": "fast",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

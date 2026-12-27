@@ -1,0 +1,133 @@
+{
+  "scenario_id": "SC008",
+  "scenario_name": "Kerberoasting to domain admin",
+  "threat_actor": "Advanced criminal operator (synthetic)",
+  "target_sector": "Finance",
+  "severity": "High",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Valid Accounts",
+      "technique_id": "T1078",
+      "tactic": "Initial Access",
+      "description": "Foothold account used for reconnaissance.",
+      "timestamp": "2026-02-22T08:06:00Z",
+      "severity": "High",
+      "indicators": [
+        "unusual host access"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Account Discovery: Domain Account",
+      "technique_id": "T1087.002",
+      "tactic": "Discovery",
+      "description": "Domain users enumerated.",
+      "timestamp": "2026-02-22T09:01:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "net user /domain"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Permission Groups Discovery: Domain Groups",
+      "technique_id": "T1069.002",
+      "tactic": "Discovery",
+      "description": "Privileged groups listed.",
+      "timestamp": "2026-02-22T09:43:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "net group domain admins"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Steal or Forge Kerberos Tickets: Kerberoasting",
+      "technique_id": "T1558.003",
+      "tactic": "Credential Access",
+      "description": "RC4 service tickets requested in bulk.",
+      "timestamp": "2026-02-22T09:58:00Z",
+      "severity": "High",
+      "indicators": [
+        "4769 with 0x17",
+        "GetUserSPNs"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Remote Services: SMB/Windows Admin Shares",
+      "technique_id": "T1021.002",
+      "tactic": "Lateral Movement",
+      "description": "Cracked service account used to reach servers.",
+      "timestamp": "2026-02-22T10:21:00Z",
+      "severity": "High",
+      "indicators": [
+        "admin share access"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "OS Credential Dumping: NTDS",
+      "technique_id": "T1003.003",
+      "tactic": "Credential Access",
+      "description": "ntds.dit copied from a domain controller.",
+      "timestamp": "2026-02-22T11:12:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "ntdsutil ifm"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Service-account ticket cracking used to escalate.",
+    "actor_type": "criminal",
+    "pace": "fast",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

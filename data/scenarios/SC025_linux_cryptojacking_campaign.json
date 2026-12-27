@@ -1,0 +1,133 @@
+{
+  "scenario_id": "SC025",
+  "scenario_name": "Linux cryptojacking campaign",
+  "threat_actor": "Cryptojacking botnet (synthetic)",
+  "target_sector": "Cloud Services",
+  "severity": "Medium",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Exploit Public-Facing Application",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "description": "Vulnerable service exploited.",
+      "timestamp": "2026-04-14T08:55:00Z",
+      "severity": "High",
+      "indicators": [
+        "ET EXPLOIT"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Command and Scripting Interpreter: Unix Shell",
+      "technique_id": "T1059.004",
+      "tactic": "Execution",
+      "description": "Shell commands executed.",
+      "timestamp": "2026-04-14T09:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "bash -i"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Scheduled Task/Job: Cron",
+      "technique_id": "T1053.003",
+      "tactic": "Persistence",
+      "description": "Cron job added for persistence.",
+      "timestamp": "2026-04-14T09:34:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "crontab entry with curl"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Impair Defenses: Disable or Modify Tools",
+      "technique_id": "T1562.001",
+      "tactic": "Defense Evasion",
+      "description": "Monitoring agent stopped.",
+      "timestamp": "2026-04-14T10:02:00Z",
+      "severity": "High",
+      "indicators": [
+        "systemctl stop"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Indicator Removal: Clear Command History",
+      "technique_id": "T1070.003",
+      "tactic": "Defense Evasion",
+      "description": "History cleared.",
+      "timestamp": "2026-04-14T10:26:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "history -c"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Resource Hijacking",
+      "technique_id": "T1496",
+      "tactic": "Impact",
+      "description": "Miner runs at high CPU.",
+      "timestamp": "2026-04-14T11:20:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "xmrig",
+        "stratum+tcp"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Exposed service exploited to deploy a miner with persistence.",
+    "actor_type": "criminal",
+    "pace": "fast",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

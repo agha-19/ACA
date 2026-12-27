@@ -1,0 +1,114 @@
+{
+  "scenario_id": "SC013",
+  "scenario_name": "Container platform compromise",
+  "threat_actor": "Cloud-native criminal group (synthetic)",
+  "target_sector": "Technology",
+  "severity": "High",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Exploit Public-Facing Application",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "description": "Exposed management interface exploited.",
+      "timestamp": "2026-03-09T08:25:00Z",
+      "severity": "High",
+      "indicators": [
+        "unauthenticated API calls"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Container Administration Command",
+      "technique_id": "T1609",
+      "tactic": "Execution",
+      "description": "Commands run inside a pod.",
+      "timestamp": "2026-03-09T08:39:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "kubectl exec"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Container and Resource Discovery",
+      "technique_id": "T1613",
+      "tactic": "Discovery",
+      "description": "Pods and secrets enumerated.",
+      "timestamp": "2026-03-09T08:52:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "kubectl get secrets"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Escape to Host",
+      "technique_id": "T1611",
+      "tactic": "Privilege Escalation",
+      "description": "Privileged container used to reach the host.",
+      "timestamp": "2026-03-09T09:21:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "nsenter --target 1"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Resource Hijacking",
+      "technique_id": "T1496",
+      "tactic": "Impact",
+      "description": "Cryptominer deployed.",
+      "timestamp": "2026-03-09T09:38:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "xmrig",
+        "stratum+tcp"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Exposed service exploited, container escape and mining.",
+    "actor_type": "criminal",
+    "pace": "fast",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

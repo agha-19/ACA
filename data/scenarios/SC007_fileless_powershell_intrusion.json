@@ -1,0 +1,170 @@
+{
+  "scenario_id": "SC007",
+  "scenario_name": "Fileless PowerShell intrusion",
+  "threat_actor": "Criminal loader operator (synthetic)",
+  "target_sector": "Retail",
+  "severity": "High",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Phishing: Spearphishing Link",
+      "technique_id": "T1566.002",
+      "tactic": "Initial Access",
+      "description": "Phishing link delivered by email.",
+      "timestamp": "2026-02-19T08:26:00Z",
+      "severity": "High",
+      "indicators": [
+        "credential harvest page"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "User Execution: Malicious Link",
+      "technique_id": "T1204.001",
+      "tactic": "Execution",
+      "description": "User clicked the malicious link.",
+      "timestamp": "2026-02-19T08:33:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "browser spawns script host"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Command and Scripting Interpreter: PowerShell",
+      "technique_id": "T1059.001",
+      "tactic": "Execution",
+      "description": "Encoded PowerShell loaded into memory.",
+      "timestamp": "2026-02-19T08:51:00Z",
+      "severity": "High",
+      "indicators": [
+        "powershell -enc"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Obfuscated Files or Information",
+      "technique_id": "T1027",
+      "tactic": "Defense Evasion",
+      "description": "Payload obfuscated and decoded at runtime.",
+      "timestamp": "2026-02-19T09:23:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "FromBase64String chain"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "System Binary Proxy Execution: Mshta",
+      "technique_id": "T1218.005",
+      "tactic": "Defense Evasion",
+      "description": "mshta used to proxy execution.",
+      "timestamp": "2026-02-19T09:27:00Z",
+      "severity": "High",
+      "indicators": [
+        "mshta http://..."
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Process Injection",
+      "technique_id": "T1055",
+      "tactic": "Defense Evasion",
+      "description": "Shellcode injected into a trusted process.",
+      "timestamp": "2026-02-19T09:44:00Z",
+      "severity": "High",
+      "indicators": [
+        "CreateRemoteThread"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 7,
+      "matched_technique": "OS Credential Dumping: LSASS Memory",
+      "technique_id": "T1003.001",
+      "tactic": "Credential Access",
+      "description": "Credentials read from memory.",
+      "timestamp": "2026-02-19T10:24:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "sekurlsa"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 8,
+      "matched_technique": "Application Layer Protocol: Web Protocols",
+      "technique_id": "T1071.001",
+      "tactic": "Command and Control",
+      "description": "Beaconing over HTTPS.",
+      "timestamp": "2026-02-19T10:48:00Z",
+      "severity": "High",
+      "indicators": [
+        "cobalt strike profile"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Link-based phishing leading to memory-resident tooling.",
+    "actor_type": "criminal",
+    "pace": "fast",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "scenario_id": "SC014",
+  "scenario_name": "Mobile spyware infection chain",
+  "threat_actor": "Commercial spyware operator (synthetic)",
+  "target_sector": "Media",
+  "severity": "High",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Phishing: Spearphishing Link",
+      "technique_id": "T1566.002",
+      "tactic": "Initial Access",
+      "description": "Smishing link sent to a journalist.",
+      "timestamp": "2026-03-13T21:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "smishing link"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "User Execution: Malicious Link",
+      "technique_id": "T1204.001",
+      "tactic": "Execution",
+      "description": "Link opened on the device.",
+      "timestamp": "2026-03-16T03:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "user clicked"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Exploitation for Privilege Escalation",
+      "technique_id": "T1068",
+      "tactic": "Privilege Escalation",
+      "description": "Local privilege escalation exploit.",
+      "timestamp": "2026-03-17T01:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "kernel exploit"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Data from Local System",
+      "technique_id": "T1005",
+      "tactic": "Collection",
+      "description": "Messages and contacts read.",
+      "timestamp": "2026-03-19T03:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "database access"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Application Layer Protocol: Web Protocols",
+      "technique_id": "T1071.001",
+      "tactic": "Command and Control",
+      "description": "Encrypted callbacks to spyware server.",
+      "timestamp": "2026-03-21T13:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "periodic HTTPS"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Exfiltration Over C2 Channel",
+      "technique_id": "T1041",
+      "tactic": "Exfiltration",
+      "description": "Data uploaded over the C2 channel.",
+      "timestamp": "2026-03-23T17:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "large POST"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Enterprise-matrix approximation of a link-based mobile compromise.",
+    "actor_type": "nation-state",
+    "pace": "slow",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

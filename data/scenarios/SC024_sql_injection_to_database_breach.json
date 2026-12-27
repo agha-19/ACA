@@ -1,0 +1,132 @@
+{
+  "scenario_id": "SC024",
+  "scenario_name": "SQL injection to database breach",
+  "threat_actor": "Hacktivist collective (synthetic)",
+  "target_sector": "Retail",
+  "severity": "High",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Active Scanning",
+      "technique_id": "T1595",
+      "tactic": "Reconnaissance",
+      "description": "Scanner identified vulnerable endpoint.",
+      "timestamp": "2026-04-11T08:35:00Z",
+      "severity": "Low",
+      "indicators": [
+        "ET SCAN nikto"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Exploit Public-Facing Application",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "description": "SQL injection succeeded.",
+      "timestamp": "2026-04-11T09:24:00Z",
+      "severity": "High",
+      "indicators": [
+        "union select"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Server Software Component: Web Shell",
+      "technique_id": "T1505.003",
+      "tactic": "Persistence",
+      "description": "Web shell uploaded for stable access.",
+      "timestamp": "2026-04-11T09:56:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "cmd.php"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Data from Local System",
+      "technique_id": "T1005",
+      "tactic": "Collection",
+      "description": "Customer tables dumped.",
+      "timestamp": "2026-04-11T10:30:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "large query results"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Archive Collected Data: Archive via Utility",
+      "technique_id": "T1560.001",
+      "tactic": "Collection",
+      "description": "Dump compressed.",
+      "timestamp": "2026-04-11T10:42:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "tar czf in /tmp"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Exfiltration Over Alternative Protocol",
+      "technique_id": "T1048",
+      "tactic": "Exfiltration",
+      "description": "Dump transferred by FTP.",
+      "timestamp": "2026-04-11T11:13:00Z",
+      "severity": "High",
+      "indicators": [
+        "ftp upload"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Automated scanning followed by injection and data theft.",
+    "actor_type": "hacktivist",
+    "pace": "fast",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

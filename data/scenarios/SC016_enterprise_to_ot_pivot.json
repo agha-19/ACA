@@ -1,0 +1,151 @@
+{
+  "scenario_id": "SC016",
+  "scenario_name": "Enterprise-to-OT pivot",
+  "threat_actor": "State-sponsored APT (synthetic profile E)",
+  "target_sector": "Energy",
+  "severity": "Critical",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Phishing: Spearphishing Attachment",
+      "technique_id": "T1566.001",
+      "tactic": "Initial Access",
+      "description": "Spearphish to an engineer.",
+      "timestamp": "2026-03-18T20:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "docm attachment"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Valid Accounts",
+      "technique_id": "T1078",
+      "tactic": "Initial Access",
+      "description": "Engineer credentials reused.",
+      "timestamp": "2026-03-21T02:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "unusual login"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Remote Services: Remote Desktop Protocol",
+      "technique_id": "T1021.001",
+      "tactic": "Lateral Movement",
+      "description": "RDP to a jump host.",
+      "timestamp": "2026-03-22T03:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "RDP session"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Network Service Discovery",
+      "technique_id": "T1046",
+      "tactic": "Discovery",
+      "description": "Scan of OT-adjacent subnets.",
+      "timestamp": "2026-03-23T16:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "nmap -sV"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Impair Defenses: Disable or Modify Tools",
+      "technique_id": "T1562.001",
+      "tactic": "Defense Evasion",
+      "description": "Historian logging disabled.",
+      "timestamp": "2026-03-25T07:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "auditpol /clear"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Service Stop",
+      "technique_id": "T1489",
+      "tactic": "Impact",
+      "description": "Historian and SQL services stopped.",
+      "timestamp": "2026-03-27T10:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "net stop sql"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 7,
+      "matched_technique": "Data Destruction",
+      "technique_id": "T1485",
+      "tactic": "Impact",
+      "description": "Data wiped on engineering workstation.",
+      "timestamp": "2026-03-29T19:00:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "sdelete"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Enterprise-matrix approximation of an intrusion approaching OT networks.",
+    "actor_type": "nation-state",
+    "pace": "slow",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "scenario_id": "SC006",
+  "scenario_name": "DNS tunnelling data exfiltration",
+  "threat_actor": "State-sponsored APT (synthetic profile B)",
+  "target_sector": "Healthcare",
+  "severity": "High",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Phishing: Spearphishing Attachment",
+      "technique_id": "T1566.001",
+      "tactic": "Initial Access",
+      "description": "Attachment opened by a research coordinator.",
+      "timestamp": "2026-02-17T20:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "docm attachment"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Command and Scripting Interpreter: PowerShell",
+      "technique_id": "T1059.001",
+      "tactic": "Execution",
+      "description": "PowerShell implant staged.",
+      "timestamp": "2026-02-20T04:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "powershell -enc"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Application Layer Protocol: DNS",
+      "technique_id": "T1071.004",
+      "tactic": "Command and Control",
+      "description": "DNS TXT-based command channel established.",
+      "timestamp": "2026-02-21T11:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "high-entropy subdomains",
+        "iodine signature"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Data from Local System",
+      "technique_id": "T1005",
+      "tactic": "Collection",
+      "description": "Study data files collected.",
+      "timestamp": "2026-02-23T03:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "dir /s *.xlsx"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Archive Collected Data: Archive via Utility",
+      "technique_id": "T1560.001",
+      "tactic": "Collection",
+      "description": "Data compressed with a password.",
+      "timestamp": "2026-02-24T11:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "rar a -hp"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Exfiltration Over Alternative Protocol",
+      "technique_id": "T1048",
+      "tactic": "Exfiltration",
+      "description": "Data leaves over an alternative protocol.",
+      "timestamp": "2026-02-26T05:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "DNS query volume spike"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Slow, covert exfiltration via DNS after phishing.",
+    "actor_type": "nation-state",
+    "pace": "slow",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

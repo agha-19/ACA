@@ -1,0 +1,210 @@
+{
+  "scenario_id": "SC009",
+  "scenario_name": "Long-dwell espionage operation",
+  "threat_actor": "State-sponsored APT (synthetic profile C)",
+  "target_sector": "Energy",
+  "severity": "Critical",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Exploit Public-Facing Application",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "description": "Public web application exploited.",
+      "timestamp": "2026-02-26T23:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "unexpected file writes",
+        "ET WEB_SERVER"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Server Software Component: Web Shell",
+      "technique_id": "T1505.003",
+      "tactic": "Persistence",
+      "description": "Web shell installed.",
+      "timestamp": "2026-02-28T09:00:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "w3wp spawns cmd"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Create or Modify System Process: Windows Service",
+      "technique_id": "T1543.003",
+      "tactic": "Persistence",
+      "description": "Service created for persistence.",
+      "timestamp": "2026-03-01T12:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "7045 unusual binary path"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "OS Credential Dumping: LSASS Memory",
+      "technique_id": "T1003.001",
+      "tactic": "Credential Access",
+      "description": "Credentials harvested.",
+      "timestamp": "2026-03-01T23:00:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "lsass access"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Remote System Discovery",
+      "technique_id": "T1018",
+      "tactic": "Discovery",
+      "description": "Internal servers mapped.",
+      "timestamp": "2026-03-04T02:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "net view",
+        "arp -a"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Remote Services: SMB/Windows Admin Shares",
+      "technique_id": "T1021.002",
+      "tactic": "Lateral Movement",
+      "description": "Admin shares used for movement.",
+      "timestamp": "2026-03-06T09:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "ADMIN$"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 7,
+      "matched_technique": "Data from Local System",
+      "technique_id": "T1005",
+      "tactic": "Collection",
+      "description": "Engineering documents gathered.",
+      "timestamp": "2026-03-06T21:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "recursive search"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 8,
+      "matched_technique": "Data Staged: Local Data Staging",
+      "technique_id": "T1074.001",
+      "tactic": "Collection",
+      "description": "Data staged on a jump server.",
+      "timestamp": "2026-03-07T06:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "staging directory"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 9,
+      "matched_technique": "Archive Collected Data: Archive via Utility",
+      "technique_id": "T1560.001",
+      "tactic": "Collection",
+      "description": "Data archived in chunks.",
+      "timestamp": "2026-03-09T06:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "7z volumes"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 10,
+      "matched_technique": "Exfiltration Over Alternative Protocol",
+      "technique_id": "T1048",
+      "tactic": "Exfiltration",
+      "description": "Chunks exfiltrated over FTP.",
+      "timestamp": "2026-03-11T09:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "off-hours FTP"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Months-long access with web shell persistence and low-and-slow exfiltration.",
+    "actor_type": "nation-state",
+    "pace": "slow",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

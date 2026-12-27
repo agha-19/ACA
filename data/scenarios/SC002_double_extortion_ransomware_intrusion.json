@@ -1,0 +1,176 @@
+{
+  "scenario_id": "SC002",
+  "scenario_name": "Double-extortion ransomware intrusion",
+  "threat_actor": "Financially motivated ransomware crew (synthetic)",
+  "target_sector": "Manufacturing",
+  "severity": "Critical",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Exploit Public-Facing Application",
+      "technique_id": "T1190",
+      "tactic": "Initial Access",
+      "description": "Exploit against an unpatched VPN portal.",
+      "timestamp": "2026-02-04T08:54:00Z",
+      "severity": "High",
+      "indicators": [
+        "ET EXPLOIT signature",
+        "unexpected child process"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Command and Scripting Interpreter: PowerShell",
+      "technique_id": "T1059.001",
+      "tactic": "Execution",
+      "description": "PowerShell used to download tooling.",
+      "timestamp": "2026-02-04T09:01:00Z",
+      "severity": "High",
+      "indicators": [
+        "powershell -enc",
+        "IEX downloadstring"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "OS Credential Dumping: LSASS Memory",
+      "technique_id": "T1003.001",
+      "tactic": "Credential Access",
+      "description": "Credentials dumped from LSASS.",
+      "timestamp": "2026-02-04T09:53:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "nanodump execution"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Remote System Discovery",
+      "technique_id": "T1018",
+      "tactic": "Discovery",
+      "description": "Domain controllers and file servers enumerated.",
+      "timestamp": "2026-02-04T10:45:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "nltest /dclist",
+        "net view"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Remote Services: SMB/Windows Admin Shares",
+      "technique_id": "T1021.002",
+      "tactic": "Lateral Movement",
+      "description": "Tooling pushed to servers using admin shares.",
+      "timestamp": "2026-02-04T11:01:00Z",
+      "severity": "High",
+      "indicators": [
+        "psexec to 14 hosts"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Exfiltration to Cloud Storage",
+      "technique_id": "T1567.002",
+      "tactic": "Exfiltration",
+      "description": "Data copied to cloud storage before encryption.",
+      "timestamp": "2026-02-04T11:10:00Z",
+      "severity": "High",
+      "indicators": [
+        "rclone to mega.nz",
+        "800 GB outbound"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 7,
+      "matched_technique": "Inhibit System Recovery",
+      "technique_id": "T1490",
+      "tactic": "Impact",
+      "description": "Shadow copies and backups deleted.",
+      "timestamp": "2026-02-04T11:49:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "vssadmin delete shadows",
+        "wbadmin delete catalog"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 8,
+      "matched_technique": "Data Encrypted for Impact",
+      "technique_id": "T1486",
+      "tactic": "Impact",
+      "description": "Files encrypted and ransom note dropped.",
+      "timestamp": "2026-02-04T12:17:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "HOW_TO_DECRYPT.txt",
+        ".lockbit extension"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Internet-facing exploit, credential theft, mass exfiltration and encryption.",
+    "actor_type": "criminal",
+    "pace": "fast",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

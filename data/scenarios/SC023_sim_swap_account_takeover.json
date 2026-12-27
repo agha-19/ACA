@@ -1,0 +1,113 @@
+{
+  "scenario_id": "SC023",
+  "scenario_name": "SIM-swap account takeover",
+  "threat_actor": "Fraud crew (synthetic)",
+  "target_sector": "Telecommunications",
+  "severity": "High",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Phishing for Information",
+      "technique_id": "T1598",
+      "tactic": "Reconnaissance",
+      "description": "Carrier support impersonated.",
+      "timestamp": "2026-04-08T08:12:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "helpdesk impersonation"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Valid Accounts",
+      "technique_id": "T1078",
+      "tactic": "Initial Access",
+      "description": "Carrier account accessed.",
+      "timestamp": "2026-04-08T08:42:00Z",
+      "severity": "High",
+      "indicators": [
+        "unusual login"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Multi-Factor Authentication Interception",
+      "technique_id": "T1111",
+      "tactic": "Credential Access",
+      "description": "SIM swap moves one-time codes to attacker.",
+      "timestamp": "2026-04-08T09:24:00Z",
+      "severity": "High",
+      "indicators": [
+        "sim swap"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Valid Accounts: Cloud Accounts",
+      "technique_id": "T1078.004",
+      "tactic": "Initial Access",
+      "description": "Bank and email accounts reset via SMS.",
+      "timestamp": "2026-04-08T09:51:00Z",
+      "severity": "High",
+      "indicators": [
+        "unfamiliar sign-in"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "Financial Theft",
+      "technique_id": "T1657",
+      "tactic": "Impact",
+      "description": "Funds transferred out.",
+      "timestamp": "2026-04-08T10:00:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "unauthorized transfer"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Social engineering of a carrier to hijack a phone number.",
+    "actor_type": "criminal",
+    "pace": "fast",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

@@ -1,0 +1,281 @@
+from __future__ import annotations
+
+import json
+import random
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from core import mitre_kb  # noqa: E402
+from core.timeutils import format_iso  # noqa: E402
+
+OUT_DIR = ROOT / "data" / "scenarios"
+
+# (id, name, actor, actor_type, sector, severity, pace, summary, steps)
+# step = (technique_id, description, "indicator one|indicator two")
+SCENARIOS = [
+ ("SC001", "APT-style spear phishing campaign", "State-sponsored APT (synthetic profile A)", "nation-state", "Government", "Critical", "slow",
+  "Targeted phishing against policy staff leading to credential theft and data exfiltration.",
+  [("T1583.001", "Look-alike domain registered to impersonate a partner ministry.", "newly registered domain|domain age < 7 days"),
+   ("T1566.001", "Macro-enabled document sent to policy staff.", "invoice_policy.docm|winword.exe spawns cmd.exe"),
+   ("T1059.001", "Encoded PowerShell stager launched from the document.", "powershell -nop -w hidden -enc|AMSI bypass strings"),
+   ("T1547.001", "Run key added so the implant survives reboot.", "HKCU Run key 'Updater'"),
+   ("T1003.001", "LSASS memory dumped for credentials.", "procdump -ma lsass.exe|dump written to %TEMP%"),
+   ("T1087.002", "Domain accounts enumerated to find administrators.", "net user /domain|net group domain admins"),
+   ("T1021.002", "Lateral movement to file servers over admin shares.", "ADMIN$ access|PSEXESVC service"),
+   ("T1005", "Policy documents located and read.", "dir /s *.docx|findstr /si password"),
+   ("T1560.001", "Documents archived with a password.", "7z a -p archive|staging folder"),
+   ("T1071.001", "HTTPS beaconing to attacker infrastructure.", "periodic beacon 60s|rare user-agent"),
+   ("T1041", "Archive sent out over the C2 channel.", "large POST to C2|1.2 GB outbound")]),
+ ("SC002", "Double-extortion ransomware intrusion", "Financially motivated ransomware crew (synthetic)", "criminal", "Manufacturing", "Critical", "fast",
+  "Internet-facing exploit, credential theft, mass exfiltration and encryption.",
+  [("T1190", "Exploit against an unpatched VPN portal.", "ET EXPLOIT signature|unexpected child process"),
+   ("T1059.001", "PowerShell used to download tooling.", "powershell -enc|IEX downloadstring"),
+   ("T1003.001", "Credentials dumped from LSASS.", "nanodump execution"),
+   ("T1018", "Domain controllers and file servers enumerated.", "nltest /dclist|net view"),
+   ("T1021.002", "Tooling pushed to servers using admin shares.", "psexec to 14 hosts"),
+   ("T1567.002", "Data copied to cloud storage before encryption.", "rclone to mega.nz|800 GB outbound"),
+   ("T1490", "Shadow copies and backups deleted.", "vssadmin delete shadows|wbadmin delete catalog"),
+   ("T1486", "Files encrypted and ransom note dropped.", "HOW_TO_DECRYPT.txt|.lockbit extension")]),
+ ("SC003", "Insider data theft before resignation", "Malicious insider (synthetic)", "insider", "Finance", "High", "slow",
+  "A departing employee collects and uploads customer data.",
+  [("T1078", "Legitimate account used outside normal hours.", "unusual login time|VPN from residential ISP"),
+   ("T1005", "Customer files searched for on shares and laptop.", "dir /s *.xlsx|large file reads"),
+   ("T1074.001", "Files copied into a hidden staging folder.", "staging folder in ProgramData"),
+   ("T1560.001", "Data compressed into password-protected archives.", "7z a -p"),
+   ("T1567.002", "Archives uploaded to personal cloud storage.", "transfer.sh upload|personal cloud domain"),
+   ("T1070.003", "Shell history cleared to reduce evidence.", "history -c")]),
+ ("SC004", "Cloud identity takeover and mailbox abuse", "Cloud-focused criminal group (synthetic)", "criminal", "Technology", "High", "fast",
+  "Password spray against SaaS sign-in followed by mailbox rule abuse.",
+  [("T1110.003", "Password spraying against the identity provider.", "many accounts, few passwords|failed sign-ins from one ASN"),
+   ("T1078.004", "Successful sign-in from an unfamiliar location.", "anomalous sign-in|legacy protocol"),
+   ("T1098", "Additional role granted to the compromised account.", "role assignment change"),
+   ("T1114", "Mailbox content bulk accessed.", "MailItemsAccessed bulk"),
+   ("T1114.003", "Hidden forwarding rule created.", "New-InboxRule forward external"),
+   ("T1567.002", "Files synchronised to external storage.", "rclone config in user profile")]),
+ ("SC005", "Password spraying to domain foothold", "Opportunistic criminal actor (synthetic)", "criminal", "Education", "High", "fast",
+  "External spraying against remote access, then hash extraction.",
+  [("T1595", "Service scanning of the campus perimeter.", "ET SCAN signatures|masscan user agent"),
+   ("T1110.003", "Spraying against the RDP gateway.", "seasonal passwords tried"),
+   ("T1078", "A valid student-admin account succeeded.", "success after many failures"),
+   ("T1087.002", "Directory queried for privileged accounts.", "adfind execution"),
+   ("T1021.001", "RDP used to reach a management server.", "LogonType 10 from workstation"),
+   ("T1003.002", "SAM hive saved for offline cracking.", "reg save hklm\\sam")]),
+ ("SC006", "DNS tunnelling data exfiltration", "State-sponsored APT (synthetic profile B)", "nation-state", "Healthcare", "High", "slow",
+  "Slow, covert exfiltration via DNS after phishing.",
+  [("T1566.001", "Attachment opened by a research coordinator.", "docm attachment"),
+   ("T1059.001", "PowerShell implant staged.", "powershell -enc"),
+   ("T1071.004", "DNS TXT-based command channel established.", "high-entropy subdomains|iodine signature"),
+   ("T1005", "Study data files collected.", "dir /s *.xlsx"),
+   ("T1560.001", "Data compressed with a password.", "rar a -hp"),
+   ("T1048", "Data leaves over an alternative protocol.", "DNS query volume spike")]),
+ ("SC007", "Fileless PowerShell intrusion", "Criminal loader operator (synthetic)", "criminal", "Retail", "High", "fast",
+  "Link-based phishing leading to memory-resident tooling.",
+  [("T1566.002", "Phishing link delivered by email.", "credential harvest page"),
+   ("T1204.001", "User clicked the malicious link.", "browser spawns script host"),
+   ("T1059.001", "Encoded PowerShell loaded into memory.", "powershell -enc"),
+   ("T1027", "Payload obfuscated and decoded at runtime.", "FromBase64String chain"),
+   ("T1218.005", "mshta used to proxy execution.", "mshta http://..."),
+   ("T1055", "Shellcode injected into a trusted process.", "CreateRemoteThread"),
+   ("T1003.001", "Credentials read from memory.", "sekurlsa"),
+   ("T1071.001", "Beaconing over HTTPS.", "cobalt strike profile")]),
+ ("SC008", "Kerberoasting to domain admin", "Advanced criminal operator (synthetic)", "criminal", "Finance", "High", "fast",
+  "Service-account ticket cracking used to escalate.",
+  [("T1078", "Foothold account used for reconnaissance.", "unusual host access"),
+   ("T1087.002", "Domain users enumerated.", "net user /domain"),
+   ("T1069.002", "Privileged groups listed.", "net group domain admins"),
+   ("T1558.003", "RC4 service tickets requested in bulk.", "4769 with 0x17|GetUserSPNs"),
+   ("T1021.002", "Cracked service account used to reach servers.", "admin share access"),
+   ("T1003.003", "ntds.dit copied from a domain controller.", "ntdsutil ifm")]),
+ ("SC009", "Long-dwell espionage operation", "State-sponsored APT (synthetic profile C)", "nation-state", "Energy", "Critical", "slow",
+  "Months-long access with web shell persistence and low-and-slow exfiltration.",
+  [("T1190", "Public web application exploited.", "unexpected file writes|ET WEB_SERVER"),
+   ("T1505.003", "Web shell installed.", "w3wp spawns cmd"),
+   ("T1543.003", "Service created for persistence.", "7045 unusual binary path"),
+   ("T1003.001", "Credentials harvested.", "lsass access"),
+   ("T1018", "Internal servers mapped.", "net view|arp -a"),
+   ("T1021.002", "Admin shares used for movement.", "ADMIN$"),
+   ("T1005", "Engineering documents gathered.", "recursive search"),
+   ("T1074.001", "Data staged on a jump server.", "staging directory"),
+   ("T1560.001", "Data archived in chunks.", "7z volumes"),
+   ("T1048", "Chunks exfiltrated over FTP.", "off-hours FTP")]),
+ ("SC010", "Web compromise to point-of-sale malware", "Payment-card crime group (synthetic)", "criminal", "Retail", "High", "slow",
+  "Web server foothold used to pivot to POS terminals.",
+  [("T1190", "Vulnerable e-commerce component exploited.", "SQL injection strings"),
+   ("T1505.003", "Web shell uploaded.", "cmd.jsp"),
+   ("T1059.003", "cmd.exe used for reconnaissance.", "cmd /c whoami"),
+   ("T1018", "POS network discovered.", "net view"),
+   ("T1021.001", "RDP to store back-office server.", "RDP from web server"),
+   ("T1003.001", "Credentials dumped.", "procdump lsass"),
+   ("T1005", "Payment data harvested from memory and files.", "file search"),
+   ("T1041", "Card data sent to attacker server.", "periodic POSTs")]),
+ ("SC011", "Active Directory takeover", "Ransomware affiliate (synthetic)", "criminal", "Healthcare", "Critical", "fast",
+  "From valid account to domain dominance and defence tampering.",
+  [("T1078", "Stolen VPN credentials used.", "login from new country"),
+   ("T1069.002", "Domain groups enumerated.", "net group"),
+   ("T1087.002", "Accounts enumerated with tooling.", "adfind|bloodhound"),
+   ("T1558.003", "Service tickets requested for cracking.", "kerberoast"),
+   ("T1003.006", "DCSync replication requested.", "4662 replication GUIDs"),
+   ("T1098", "New account added to Domain Admins.", "4728 group change"),
+   ("T1550.002", "Pass-the-hash used for access.", "NTLM logon type 9"),
+   ("T1562.001", "Endpoint protection disabled domain-wide.", "Set-MpPreference")]),
+ ("SC012", "Business email compromise", "BEC fraud crew (synthetic)", "criminal", "Professional Services", "High", "slow",
+  "Look-alike domain, mailbox takeover and payment redirection.",
+  [("T1583.001", "Look-alike supplier domain registered.", "typosquat domain"),
+   ("T1566.002", "Credential-harvest link sent to finance staff.", "phishing link"),
+   ("T1078.004", "Mailbox accessed with harvested credentials.", "unfamiliar sign-in"),
+   ("T1114.003", "Forwarding rule hides replies.", "New-InboxRule"),
+   ("T1114", "Invoice threads read.", "bulk mailbox access"),
+   ("T1657", "Supplier bank details changed and payment diverted.", "payment redirect|bank details changed")]),
+ ("SC013", "Container platform compromise", "Cloud-native criminal group (synthetic)", "criminal", "Technology", "High", "fast",
+  "Exposed service exploited, container escape and mining.",
+  [("T1190", "Exposed management interface exploited.", "unauthenticated API calls"),
+   ("T1609", "Commands run inside a pod.", "kubectl exec"),
+   ("T1613", "Pods and secrets enumerated.", "kubectl get secrets"),
+   ("T1611", "Privileged container used to reach the host.", "nsenter --target 1"),
+   ("T1496", "Cryptominer deployed.", "xmrig|stratum+tcp")]),
+ ("SC014", "Mobile spyware infection chain", "Commercial spyware operator (synthetic)", "nation-state", "Media", "High", "slow",
+  "Enterprise-matrix approximation of a link-based mobile compromise.",
+  [("T1566.002", "Smishing link sent to a journalist.", "smishing link"),
+   ("T1204.001", "Link opened on the device.", "user clicked"),
+   ("T1068", "Local privilege escalation exploit.", "kernel exploit"),
+   ("T1005", "Messages and contacts read.", "database access"),
+   ("T1071.001", "Encrypted callbacks to spyware server.", "periodic HTTPS"),
+   ("T1041", "Data uploaded over the C2 channel.", "large POST")]),
+ ("SC015", "Mail server exploitation", "State-sponsored APT (synthetic profile D)", "nation-state", "Government", "Critical", "fast",
+  "Exploit of an on-premises mail server followed by mailbox theft.",
+  [("T1190", "Pre-auth server-side request exploit.", "proxyshell pattern"),
+   ("T1505.003", "Web shell dropped in a web directory.", "aspx shell"),
+   ("T1059.003", "cmd.exe used to run recon.", "cmd /c whoami"),
+   ("T1003.001", "Credential dumping.", "comsvcs.dll MiniDump"),
+   ("T1114", "Mailboxes exported.", "New-MailboxExportRequest"),
+   ("T1560.001", "PST files archived.", "7z a -p"),
+   ("T1041", "Archive exfiltrated.", "HTTPS upload")]),
+ ("SC016", "Enterprise-to-OT pivot", "State-sponsored APT (synthetic profile E)", "nation-state", "Energy", "Critical", "slow",
+  "Enterprise-matrix approximation of an intrusion approaching OT networks.",
+  [("T1566.001", "Spearphish to an engineer.", "docm attachment"),
+   ("T1078", "Engineer credentials reused.", "unusual login"),
+   ("T1021.001", "RDP to a jump host.", "RDP session"),
+   ("T1046", "Scan of OT-adjacent subnets.", "nmap -sV"),
+   ("T1562.001", "Historian logging disabled.", "auditpol /clear"),
+   ("T1489", "Historian and SQL services stopped.", "net stop sql"),
+   ("T1485", "Data wiped on engineering workstation.", "sdelete")]),
+ ("SC017", "Watering-hole compromise", "State-sponsored APT (synthetic profile F)", "nation-state", "Defense", "High", "slow",
+  "Compromised industry site used to infect visiting staff.",
+  [("T1189", "Visitors served an exploit script.", "exploit kit landing"),
+   ("T1059.001", "PowerShell stager executed.", "powershell -enc"),
+   ("T1547.001", "Run key persistence.", "Run key"),
+   ("T1003.001", "Credentials dumped.", "procdump lsass"),
+   ("T1071.001", "HTTPS beaconing.", "beacon"),
+   ("T1041", "Documents exfiltrated.", "large POST")]),
+ ("SC018", "Credential stuffing against customer portal", "Automated account-takeover botnet (synthetic)", "criminal", "E-commerce", "Medium", "fast",
+  "Replayed leaked credentials leading to fraudulent orders.",
+  [("T1110.004", "Bot traffic replaying leaked credentials.", "credential stuffing|proxy rotation"),
+   ("T1078", "Valid customer accounts accessed.", "unusual login"),
+   ("T1005", "Stored payment profile data viewed.", "account page scraping"),
+   ("T1657", "Fraudulent purchases and gift-card transfers.", "unauthorized transfer")]),
+ ("SC019", "Malicious OAuth application abuse", "Cloud-focused criminal group (synthetic)", "criminal", "Technology", "High", "fast",
+  "Illicit consent grant leading to mailbox and file access.",
+  [("T1566.002", "Phishing link to a consent page.", "phishing link"),
+   ("T1528", "User granted broad permissions to a rogue app.", "illicit consent"),
+   ("T1078.004", "App token used for API access.", "unfamiliar sign-in"),
+   ("T1114", "Mail read through Graph API.", "bulk mailbox access"),
+   ("T1567.002", "Files synced to external storage.", "cloud storage upload")]),
+ ("SC020", "Software supply-chain compromise", "State-sponsored APT (synthetic profile G)", "nation-state", "Technology", "Critical", "slow",
+  "Trojanised update executed inside customer networks.",
+  [("T1195.002", "Trojanised update delivered by vendor channel.", "signed update beacons"),
+   ("T1059.001", "Second-stage PowerShell.", "powershell -enc"),
+   ("T1543.003", "Service persistence.", "new service"),
+   ("T1071.001", "HTTPS command channel.", "beacon"),
+   ("T1003.001", "Credential dumping.", "lsass access"),
+   ("T1018", "Internal discovery.", "nltest /dclist"),
+   ("T1021.002", "Movement to selected targets.", "ADMIN$"),
+   ("T1041", "Selective exfiltration.", "HTTPS upload")]),
+ ("SC021", "Cryptocurrency wallet theft", "Crypto-focused criminal group (synthetic)", "criminal", "Financial Technology", "High", "fast",
+  "Malicious link, stealer execution and wallet draining.",
+  [("T1566.002", "Fake wallet-update link.", "phishing site"),
+   ("T1204.002", "Installer executed.", "malware execution detected"),
+   ("T1555", "Wallet and browser stores read.", "wallet.dat access"),
+   ("T1005", "Seed phrase files searched.", "file search"),
+   ("T1041", "Stolen data uploaded.", "POST to C2"),
+   ("T1657", "Wallet drained.", "wallet drain")]),
+ ("SC022", "Infostealer credential harvesting", "Commodity stealer operator (synthetic)", "criminal", "Consumer Services", "Medium", "fast",
+  "Commodity stealer collects browser data and session cookies.",
+  [("T1566.001", "Attachment delivers the stealer.", "malicious attachment"),
+   ("T1204.002", "Stealer executed by the user.", ".lnk launches PowerShell"),
+   ("T1555", "Browser credential stores read.", "Login Data access"),
+   ("T1539", "Session cookies copied.", "cookies.sqlite read"),
+   ("T1005", "Documents searched for secrets.", "findstr"),
+   ("T1071.001", "HTTPS upload to panel.", "POST to C2"),
+   ("T1041", "Archive exfiltrated.", "single large POST")]),
+ ("SC023", "SIM-swap account takeover", "Fraud crew (synthetic)", "criminal", "Telecommunications", "High", "fast",
+  "Social engineering of a carrier to hijack a phone number.",
+  [("T1598", "Carrier support impersonated.", "helpdesk impersonation"),
+   ("T1078", "Carrier account accessed.", "unusual login"),
+   ("T1111", "SIM swap moves one-time codes to attacker.", "sim swap"),
+   ("T1078.004", "Bank and email accounts reset via SMS.", "unfamiliar sign-in"),
+   ("T1657", "Funds transferred out.", "unauthorized transfer")]),
+ ("SC024", "SQL injection to database breach", "Hacktivist collective (synthetic)", "hacktivist", "Retail", "High", "fast",
+  "Automated scanning followed by injection and data theft.",
+  [("T1595", "Scanner identified vulnerable endpoint.", "ET SCAN nikto"),
+   ("T1190", "SQL injection succeeded.", "union select"),
+   ("T1505.003", "Web shell uploaded for stable access.", "cmd.php"),
+   ("T1005", "Customer tables dumped.", "large query results"),
+   ("T1560.001", "Dump compressed.", "tar czf in /tmp"),
+   ("T1048", "Dump transferred by FTP.", "ftp upload")]),
+ ("SC025", "Linux cryptojacking campaign", "Cryptojacking botnet (synthetic)", "criminal", "Cloud Services", "Medium", "fast",
+  "Exposed service exploited to deploy a miner with persistence.",
+  [("T1190", "Vulnerable service exploited.", "ET EXPLOIT"),
+   ("T1059.004", "Shell commands executed.", "bash -i"),
+   ("T1053.003", "Cron job added for persistence.", "crontab entry with curl"),
+   ("T1562.001", "Monitoring agent stopped.", "systemctl stop"),
+   ("T1070.003", "History cleared.", "history -c"),
+   ("T1496", "Miner runs at high CPU.", "xmrig|stratum+tcp")]),
+]
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")[:40]
+
+
+def build_scenario(index: int, definition: tuple) -> dict:
+    scenario_id, name, actor, actor_type, sector, severity, pace, summary, steps = definition
+    rng = random.Random(1000 + index)
+    moment = datetime(2026, 2, 1, 8, 0, tzinfo=timezone.utc) + timedelta(days=index * 3)
+    chain = []
+    for number, (technique_id, description, indicators) in enumerate(steps, start=1):
+        technique = mitre_kb.get_technique(technique_id)
+        if technique is None:
+            raise SystemExit(f"{scenario_id}: unknown technique {technique_id}")
+        moment += timedelta(minutes=rng.randint(4, 55)) if pace == "fast" else timedelta(hours=rng.randint(6, 60))
+        chain.append({
+            "step_number": number, "matched_technique": technique.name, "technique_id": technique_id,
+            "tactic": technique.tactic, "description": description, "timestamp": format_iso(moment),
+            "severity": technique.severity, "indicators": indicators.split("|"), "confidence": 1.0,
+            "source_event_ids": [], "hostname": None, "username": None, "source_ip": None,
+            "destination_ip": None, "match_confidence": None,
+        })
+    return {
+        "scenario_id": scenario_id, "scenario_name": name, "threat_actor": actor, "target_sector": sector,
+        "severity": severity, "is_log_derived": False, "chain_steps": chain,
+        "metadata": {"summary": summary, "actor_type": actor_type, "pace": pace, "synthetic": True,
+                     "provenance": "curated", "note": "Synthetic analyst-authored scenario, not a real incident."},
+    }
+
+
+def main() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for old in OUT_DIR.glob("*.json"):
+        old.unlink()
+    for index, definition in enumerate(SCENARIOS):
+        scenario = build_scenario(index, definition)
+        path = OUT_DIR / f"{scenario['scenario_id']}_{slugify(scenario['scenario_name'])}.json"
+        path.write_text(json.dumps(scenario, indent=2), encoding="utf-8")
+    print(f"Wrote {len(SCENARIOS)} scenarios to {OUT_DIR}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,237 @@
+{
+  "scenario_id": "SC001",
+  "scenario_name": "APT-style spear phishing campaign",
+  "threat_actor": "State-sponsored APT (synthetic profile A)",
+  "target_sector": "Government",
+  "severity": "Critical",
+  "is_log_derived": false,
+  "chain_steps": [
+    {
+      "step_number": 1,
+      "matched_technique": "Acquire Infrastructure: Domains",
+      "technique_id": "T1583.001",
+      "tactic": "Resource Development",
+      "description": "Look-alike domain registered to impersonate a partner ministry.",
+      "timestamp": "2026-02-03T15:00:00Z",
+      "severity": "Low",
+      "indicators": [
+        "newly registered domain",
+        "domain age < 7 days"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 2,
+      "matched_technique": "Phishing: Spearphishing Attachment",
+      "technique_id": "T1566.001",
+      "tactic": "Initial Access",
+      "description": "Macro-enabled document sent to policy staff.",
+      "timestamp": "2026-02-05T00:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "invoice_policy.docm",
+        "winword.exe spawns cmd.exe"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 3,
+      "matched_technique": "Command and Scripting Interpreter: PowerShell",
+      "technique_id": "T1059.001",
+      "tactic": "Execution",
+      "description": "Encoded PowerShell stager launched from the document.",
+      "timestamp": "2026-02-07T00:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "powershell -nop -w hidden -enc",
+        "AMSI bypass strings"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 4,
+      "matched_technique": "Boot or Logon Autostart: Registry Run Keys",
+      "technique_id": "T1547.001",
+      "tactic": "Persistence",
+      "description": "Run key added so the implant survives reboot.",
+      "timestamp": "2026-02-09T06:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "HKCU Run key 'Updater'"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 5,
+      "matched_technique": "OS Credential Dumping: LSASS Memory",
+      "technique_id": "T1003.001",
+      "tactic": "Credential Access",
+      "description": "LSASS memory dumped for credentials.",
+      "timestamp": "2026-02-09T18:00:00Z",
+      "severity": "Critical",
+      "indicators": [
+        "procdump -ma lsass.exe",
+        "dump written to %TEMP%"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 6,
+      "matched_technique": "Account Discovery: Domain Account",
+      "technique_id": "T1087.002",
+      "tactic": "Discovery",
+      "description": "Domain accounts enumerated to find administrators.",
+      "timestamp": "2026-02-11T01:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "net user /domain",
+        "net group domain admins"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 7,
+      "matched_technique": "Remote Services: SMB/Windows Admin Shares",
+      "technique_id": "T1021.002",
+      "tactic": "Lateral Movement",
+      "description": "Lateral movement to file servers over admin shares.",
+      "timestamp": "2026-02-12T05:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "ADMIN$ access",
+        "PSEXESVC service"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 8,
+      "matched_technique": "Data from Local System",
+      "technique_id": "T1005",
+      "tactic": "Collection",
+      "description": "Policy documents located and read.",
+      "timestamp": "2026-02-12T15:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "dir /s *.docx",
+        "findstr /si password"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 9,
+      "matched_technique": "Archive Collected Data: Archive via Utility",
+      "technique_id": "T1560.001",
+      "tactic": "Collection",
+      "description": "Documents archived with a password.",
+      "timestamp": "2026-02-14T02:00:00Z",
+      "severity": "Medium",
+      "indicators": [
+        "7z a -p archive",
+        "staging folder"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 10,
+      "matched_technique": "Application Layer Protocol: Web Protocols",
+      "technique_id": "T1071.001",
+      "tactic": "Command and Control",
+      "description": "HTTPS beaconing to attacker infrastructure.",
+      "timestamp": "2026-02-14T18:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "periodic beacon 60s",
+        "rare user-agent"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    },
+    {
+      "step_number": 11,
+      "matched_technique": "Exfiltration Over C2 Channel",
+      "technique_id": "T1041",
+      "tactic": "Exfiltration",
+      "description": "Archive sent out over the C2 channel.",
+      "timestamp": "2026-02-16T10:00:00Z",
+      "severity": "High",
+      "indicators": [
+        "large POST to C2",
+        "1.2 GB outbound"
+      ],
+      "confidence": 1.0,
+      "source_event_ids": [],
+      "hostname": null,
+      "username": null,
+      "source_ip": null,
+      "destination_ip": null,
+      "match_confidence": null
+    }
+  ],
+  "metadata": {
+    "summary": "Targeted phishing against policy staff leading to credential theft and data exfiltration.",
+    "actor_type": "nation-state",
+    "pace": "slow",
+    "synthetic": true,
+    "provenance": "curated",
+    "note": "Synthetic analyst-authored scenario, not a real incident."
+  }
+}

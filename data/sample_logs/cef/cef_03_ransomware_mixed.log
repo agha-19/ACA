@@ -1,0 +1,211 @@
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785736863626 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=54107 dpt=80 proto=TCP act=allow msg=GET mail.corp.local/
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785736934775 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=44219 dpt=53 proto=TCP act=allow msg=www.example.com
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785736939255 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=61171 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785737115678 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.11 spt=64669 dpt=443 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785737254486 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=58167 dpt=80 proto=TCP act=allow msg=GET update.microsoft.example/news
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785737264263 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=49303 dpt=80 proto=TCP act=allow msg=GET cdn.static-assets.example/news
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785737272003 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=58951 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785737287674 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=63777 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785737786737 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=52115 dpt=80 proto=TCP act=allow msg=GET update.microsoft.example/news
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785738023936 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.10 spt=48310 dpt=80 proto=TCP act=allow msg=GET teams.collab.example/static/app.js
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785738642143 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=48417 dpt=443 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785738829558 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=58544 dpt=443 proto=TCP act=allow msg=intranet.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785738938040 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=63740 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785738993585 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=44237 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785739173879 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=46083 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785739194668 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=61897 dpt=443 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785739257693 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=64010 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785739749103 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=42651 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785739880269 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=41573 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785739911145 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=51248 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785740177975 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=61169 dpt=53 proto=TCP act=allow msg=intranet.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785740651443 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=48757 dpt=53 proto=TCP act=allow msg=update.microsoft.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785741399883 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=64784 dpt=53 proto=TCP act=allow msg=news.example.org
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785741567431 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=47341 dpt=53 proto=TCP act=allow msg=intranet.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785741689216 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=58088 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785741709596 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=51541 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785741809121 dvchost=ids-gw-01 src=10.10.3.21 dst=10.10.1.5 spt=61810 dpt=53 proto=TCP act=allow msg=teams.collab.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785741915206 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=56108 dpt=443 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785742006309 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=60771 dpt=80 proto=TCP act=allow msg=GET intranet.corp.local/
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785742023336 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=60371 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785742250838 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=44336 dpt=53 proto=TCP act=allow msg=teams.collab.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785742324979 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=41614 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785742583755 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=44987 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785743042416 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=43722 dpt=53 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785743344367 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=61866 dpt=53 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785743912683 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.10 spt=47287 dpt=80 proto=TCP act=allow msg=GET cdn.static-assets.example/news
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744001919 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=53496 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744003204 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=50766 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744004484 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=33399 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744005618 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=43466 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744008383 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=35101 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744010861 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=47097 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744013771 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=51345 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744016523 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=31452 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744017582 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=34454 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744019485 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=37171 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744021592 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=59883 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744023933 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=48171 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744025091 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=57576 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744026649 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=38952 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744030233 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=38617 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744032866 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=43307 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744035484 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=54137 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3853|ET POLICY Repeated SSH Login Failures - Brute Force|6|rt=1785744038365 dvchost=ids-gw-01 src=198.51.100.77 dst=10.10.5.10 spt=47516 dpt=22 proto=TCP act=alert msg=SSH Brute Force Attempt
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3142|ET MALWARE Cobalt Strike Beacon Observed|9|rt=1785744096719 dvchost=ids-gw-01 src=10.10.5.10 dst=203.0.113.45 spt=47509 dpt=443 proto=TCP act=alert msg=Cobalt Strike Beacon Activity
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785744112759 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=43874 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3142|ET MALWARE Cobalt Strike Beacon Observed|9|rt=1785744159375 dvchost=ids-gw-01 src=10.10.5.10 dst=203.0.113.45 spt=56673 dpt=443 proto=TCP act=alert msg=Cobalt Strike Beacon Activity
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785744168585 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=42451 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3142|ET MALWARE Cobalt Strike Beacon Observed|9|rt=1785744221668 dvchost=ids-gw-01 src=10.10.5.10 dst=203.0.113.45 spt=58558 dpt=443 proto=TCP act=alert msg=Cobalt Strike Beacon Activity
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785744238295 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=58903 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3142|ET MALWARE Cobalt Strike Beacon Observed|9|rt=1785744284836 dvchost=ids-gw-01 src=10.10.5.10 dst=203.0.113.45 spt=47516 dpt=443 proto=TCP act=alert msg=Cobalt Strike Beacon Activity
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3142|ET MALWARE Cobalt Strike Beacon Observed|9|rt=1785744347588 dvchost=ids-gw-01 src=10.10.5.10 dst=203.0.113.45 spt=50957 dpt=443 proto=TCP act=alert msg=Cobalt Strike Beacon Activity
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3142|ET MALWARE Cobalt Strike Beacon Observed|9|rt=1785744407014 dvchost=ids-gw-01 src=10.10.5.10 dst=203.0.113.45 spt=52070 dpt=443 proto=TCP act=alert msg=Cobalt Strike Beacon Activity
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3142|ET MALWARE Cobalt Strike Beacon Observed|9|rt=1785744471121 dvchost=ids-gw-01 src=10.10.5.10 dst=203.0.113.45 spt=58218 dpt=443 proto=TCP act=alert msg=Cobalt Strike Beacon Activity
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3142|ET MALWARE Cobalt Strike Beacon Observed|9|rt=1785744531598 dvchost=ids-gw-01 src=10.10.5.10 dst=203.0.113.45 spt=53799 dpt=443 proto=TCP act=alert msg=Cobalt Strike Beacon Activity
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3585|ET POLICY SMB Admin Share Access - PsExec Service Activity|6|rt=1785744572296 dvchost=ids-gw-01 src=10.10.5.10 dst=10.10.1.10 spt=52821 dpt=445 proto=TCP act=alert msg=SMB Admin Share Access Anomaly
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3585|ET POLICY SMB Admin Share Access - PsExec Service Activity|6|rt=1785744597457 dvchost=ids-gw-01 src=10.10.5.10 dst=10.10.1.20 spt=51392 dpt=445 proto=TCP act=alert msg=SMB Admin Share Access Anomaly
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3585|ET POLICY SMB Admin Share Access - PsExec Service Activity|6|rt=1785744658489 dvchost=ids-gw-01 src=10.10.5.10 dst=10.10.5.22 spt=59698 dpt=445 proto=TCP act=alert msg=SMB Admin Share Access Anomaly
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3585|ET POLICY SMB Admin Share Access - PsExec Service Activity|6|rt=1785744707462 dvchost=ids-gw-01 src=10.10.5.10 dst=10.10.1.5 spt=50954 dpt=445 proto=TCP act=alert msg=SMB Admin Share Access Anomaly
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785744795935 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.10 spt=50002 dpt=80 proto=TCP act=allow msg=GET ntp.pool.example/news
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785744820523 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=56890 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785744835138 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=45960 dpt=53 proto=TCP act=allow msg=intranet.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785744864119 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.10 spt=57798 dpt=80 proto=TCP act=allow msg=GET mail.corp.local/news
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785744926453 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.10 spt=47945 dpt=80 proto=TCP act=allow msg=GET teams.collab.example/static/app.js
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|3440|ET POLICY Mega.nz File Sharing Upload Observed|6|rt=1785744939764 dvchost=ids-gw-01 src=10.10.1.10 dst=203.0.113.120 spt=50333 dpt=443 proto=TCP act=alert msg=Cloud Storage Upload (mega.nz)
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785745310143 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.11 spt=43629 dpt=443 proto=TCP act=allow msg=cdn.static-assets.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785745477123 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=50441 dpt=53 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785745797520 dvchost=ids-gw-01 src=10.10.3.21 dst=10.10.1.5 spt=62980 dpt=53 proto=TCP act=allow msg=www.example.com
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785745861294 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=64412 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785745925082 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=58894 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785746398351 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=48387 dpt=53 proto=TCP act=allow msg=intranet.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785746483551 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=64415 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785746504220 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=54808 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785746598634 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=51071 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785746602231 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=63033 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785746630045 dvchost=ids-gw-01 src=10.10.3.21 dst=10.10.1.5 spt=53900 dpt=53 proto=TCP act=allow msg=www.example.com
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785746631678 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=63045 dpt=53 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785746689660 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=45357 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785746870281 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=49318 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785747083949 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=61302 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785747119972 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=59757 dpt=53 proto=TCP act=allow msg=www.example.com
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785747274344 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.10 spt=61231 dpt=80 proto=TCP act=allow msg=GET mail.corp.local/static/app.js
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785747350682 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=64926 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785748115692 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=50159 dpt=53 proto=TCP act=allow msg=cdn.static-assets.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785748311168 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=56889 dpt=443 proto=TCP act=allow msg=update.microsoft.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785748393387 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=57528 dpt=53 proto=TCP act=allow msg=news.example.org
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785748410084 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=64979 dpt=53 proto=TCP act=allow msg=update.microsoft.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785748516649 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=44979 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785748844684 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=54515 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785749087628 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=54454 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785749150948 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=44593 dpt=53 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785749269957 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=53885 dpt=53 proto=TCP act=allow msg=teams.collab.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785749296081 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.10 spt=42741 dpt=80 proto=TCP act=allow msg=GET update.microsoft.example/index.html
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785749365699 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.11 spt=55426 dpt=443 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785749606927 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=56267 dpt=53 proto=TCP act=allow msg=news.example.org
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785749780330 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.11 spt=53802 dpt=443 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785749940866 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.10 spt=57373 dpt=80 proto=TCP act=allow msg=GET ntp.pool.example/index.html
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785750256311 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=45723 dpt=443 proto=TCP act=allow msg=cdn.static-assets.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785750286307 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=40107 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785750363077 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=55827 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785750588398 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=50462 dpt=80 proto=TCP act=allow msg=GET news.example.org/static/app.js
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785750708969 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.11 spt=44237 dpt=443 proto=TCP act=allow msg=cdn.static-assets.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785750772886 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=54960 dpt=443 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785750879464 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=43097 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785751051440 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=43141 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785751102803 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=60171 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785751126758 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.10 spt=50930 dpt=80 proto=TCP act=allow msg=GET cdn.static-assets.example/index.html
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785751137546 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=62926 dpt=443 proto=TCP act=allow msg=teams.collab.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785751224960 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=64085 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785751367795 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=53181 dpt=443 proto=TCP act=allow msg=update.microsoft.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785751692665 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=48942 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785752150965 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=51301 dpt=53 proto=TCP act=allow msg=intranet.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785752373681 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=64744 dpt=443 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785752491289 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=53235 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785752610108 dvchost=ids-gw-01 src=10.10.3.21 dst=10.10.1.5 spt=64652 dpt=53 proto=TCP act=allow msg=update.microsoft.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785753040753 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=54918 dpt=53 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785753406477 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=50721 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785753420065 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=40526 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785753428546 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=47154 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785753530513 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.10 spt=59719 dpt=80 proto=TCP act=allow msg=GET ntp.pool.example/
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785753539749 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=60744 dpt=443 proto=TCP act=allow msg=update.microsoft.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785753573630 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=46861 dpt=80 proto=TCP act=allow msg=GET mail.corp.local/news
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785753680648 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=42363 dpt=443 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785753981891 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=51166 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785753992276 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=41982 dpt=80 proto=TCP act=allow msg=GET teams.collab.example/index.html
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785754188536 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=55876 dpt=80 proto=TCP act=allow msg=GET mail.corp.local/index.html
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785754344240 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.10 spt=58946 dpt=80 proto=TCP act=allow msg=GET news.example.org/index.html
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785754388068 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=50824 dpt=443 proto=TCP act=allow msg=cdn.static-assets.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785754655151 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=51885 dpt=53 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785754787699 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=57798 dpt=53 proto=TCP act=allow msg=www.example.com
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785755144857 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=55616 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785755269583 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=59360 dpt=443 proto=TCP act=allow msg=intranet.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785755299150 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=48837 dpt=443 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785755378091 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=60910 dpt=80 proto=TCP act=allow msg=GET ntp.pool.example/index.html
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785755509527 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=51665 dpt=443 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785755652616 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=59139 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785755693510 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.10 spt=58551 dpt=80 proto=TCP act=allow msg=GET news.example.org/index.html
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785756137665 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=58036 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785756263957 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=48134 dpt=53 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785756451219 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=63057 dpt=53 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785756819735 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.11 spt=41308 dpt=443 proto=TCP act=allow msg=teams.collab.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785756909125 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=50543 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785757126958 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.10 spt=64289 dpt=80 proto=TCP act=allow msg=GET intranet.corp.local/index.html
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785757201014 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.10 spt=43304 dpt=80 proto=TCP act=allow msg=GET intranet.corp.local/news
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785757290347 dvchost=ids-gw-01 src=10.10.3.21 dst=10.10.1.5 spt=53182 dpt=53 proto=TCP act=allow msg=teams.collab.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785757645081 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=54594 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785758040959 dvchost=ids-gw-01 src=10.10.3.21 dst=10.10.1.5 spt=64305 dpt=53 proto=TCP act=allow msg=update.microsoft.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785758100912 dvchost=ids-gw-01 src=10.10.3.21 dst=10.10.1.5 spt=55397 dpt=53 proto=TCP act=allow msg=cdn.static-assets.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785758203027 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=45961 dpt=443 proto=TCP act=allow msg=news.example.org
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785758769830 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=57401 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785758826078 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=55575 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785758883082 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=45054 dpt=53 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785759054539 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=61620 dpt=53 proto=TCP act=allow msg=news.example.org
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785759136263 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=46437 dpt=53 proto=TCP act=allow msg=news.example.org
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785759272930 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=55012 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785759348292 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=47941 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785759619500 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=62554 dpt=443 proto=TCP act=allow msg=news.example.org
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785759629962 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=63254 dpt=443 proto=TCP act=allow msg=news.example.org
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785759877253 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=52399 dpt=53 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785759907952 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=57545 dpt=53 proto=TCP act=allow msg=update.microsoft.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785760354682 dvchost=ids-gw-01 src=10.10.3.21 dst=10.10.1.5 spt=49766 dpt=53 proto=TCP act=allow msg=intranet.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785760387879 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=59589 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785760492790 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=45239 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785761094420 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.10 spt=59378 dpt=80 proto=TCP act=allow msg=GET intranet.corp.local/news
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785761192189 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=40645 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785761240707 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=53670 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785761301793 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.10 spt=51683 dpt=80 proto=TCP act=allow msg=GET mail.corp.local/news
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785761328897 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=49068 dpt=443 proto=TCP act=allow msg=intranet.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785761360072 dvchost=ids-gw-01 src=10.10.1.40 dst=10.10.1.10 spt=45665 dpt=161 proto=UDP act=allow msg=snmp
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785761399026 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.10 spt=64022 dpt=80 proto=TCP act=allow msg=GET mail.corp.local/news
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785761467319 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=42851 dpt=443 proto=TCP act=allow msg=intranet.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785761615042 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=43034 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785761642579 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.11 spt=59563 dpt=443 proto=TCP act=allow msg=teams.collab.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785761736667 dvchost=ids-gw-01 src=10.10.3.21 dst=10.10.1.5 spt=59521 dpt=53 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785761797226 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=64701 dpt=53 proto=TCP act=allow msg=cdn.static-assets.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785761903474 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=62183 dpt=53 proto=TCP act=allow msg=update.microsoft.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785761959907 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=49146 dpt=53 proto=TCP act=allow msg=mail.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785762021575 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=51098 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785762196330 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.10 spt=46565 dpt=80 proto=TCP act=allow msg=GET www.example.com/static/app.js
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785762200885 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=40219 dpt=80 proto=TCP act=allow msg=GET teams.collab.example/static/app.js
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785762386362 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=52855 dpt=80 proto=TCP act=allow msg=GET ntp.pool.example/index.html
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785762503332 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=54846 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785762710583 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=49328 dpt=53 proto=TCP act=allow msg=www.example.com
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785762779418 dvchost=ids-gw-01 src=10.10.3.21 dst=10.10.1.5 spt=58105 dpt=53 proto=TCP act=allow msg=intranet.corp.local
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785762953541 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=50701 dpt=443 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785763140007 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=42398 dpt=53 proto=TCP act=allow msg=teams.collab.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785763140214 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.50 spt=58813 dpt=873 proto=TCP act=allow msg=rsync
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785763465572 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=45076 dpt=443 proto=TCP act=allow msg=teams.collab.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785763665262 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.10 spt=55614 dpt=80 proto=TCP act=allow msg=GET cdn.static-assets.example/news
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785763665750 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.10 spt=44205 dpt=80 proto=TCP act=allow msg=GET cdn.static-assets.example/index.html
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785763717941 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=46777 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785764249796 dvchost=ids-gw-01 src=10.10.4.30 dst=198.51.100.11 spt=47263 dpt=443 proto=TCP act=allow msg=news.example.org
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|Network Flow|1|rt=1785764268340 dvchost=ids-gw-01 src=10.10.1.10 dst=10.10.1.30 spt=48086 dpt=445 proto=TCP act=allow msg=smb
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785764544382 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=48256 dpt=443 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785764624176 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=46627 dpt=53 proto=TCP act=allow msg=www.example.com
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785764863913 dvchost=ids-gw-01 src=10.10.3.21 dst=10.10.1.5 spt=52532 dpt=53 proto=TCP act=allow msg=www.example.com
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|HTTP Request|1|rt=1785764878007 dvchost=ids-gw-01 src=10.10.3.21 dst=198.51.100.10 spt=41123 dpt=80 proto=TCP act=allow msg=GET mail.corp.local/static/app.js
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785764934967 dvchost=ids-gw-01 src=10.10.3.21 dst=10.10.1.5 spt=57538 dpt=53 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785765219443 dvchost=ids-gw-01 src=10.10.2.17 dst=10.10.1.5 spt=56620 dpt=53 proto=TCP act=allow msg=news.example.org
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|TLS Session|1|rt=1785765300435 dvchost=ids-gw-01 src=10.10.2.17 dst=198.51.100.11 spt=61129 dpt=443 proto=TCP act=allow msg=ntp.pool.example
+CEF:0|SyntheticSec|Sentinel-Gateway|4.2|1000|DNS Query|1|rt=1785765446386 dvchost=ids-gw-01 src=10.10.4.30 dst=10.10.1.5 spt=57772 dpt=53 proto=TCP act=allow msg=cdn.static-assets.example
